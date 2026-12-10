@@ -320,7 +320,7 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 		 */
 		protected static function login_message() {
 			if ( ! itw_Instagram::is_token_expired() ) {
-				return 'Please login securely to Instagram to authorise the plugin - ';
+				return __( 'Please login securely to Instagram to authorise the plugin - ', 'instagrate-to-wordpress' );
 			}
 
 			$expired_on = date_i18n( get_option( 'date_format' ), (int) get_option( 'itw_accesstoken_expires' ) );
@@ -339,9 +339,9 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 
 					if ( 0 == get_option( 'page_for_posts' ) ) {
 
-						echo '<div class="updated">
-								<p>You must select a page to display your posts in <a href="' . esc_url( home_url() . '/wp-admin/options-reading.php' ) . '">Settings -> Reading</a></p>
-							</div>';
+						$reading_link = '<a href="' . esc_url( home_url() . '/wp-admin/options-reading.php' ) . '">' . esc_html__( 'Settings -> Reading', 'instagrate-to-wordpress' ) . '</a>';
+						/* translators: %s: link to the Settings, Reading screen */
+						printf( '<div class="updated"><p>%s</p></div>', sprintf( esc_html__( 'You must select a page to display your posts in %s', 'instagrate-to-wordpress' ), $reading_link ) );
 
 					}
 
@@ -350,9 +350,7 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 				/* Display check to see if cURL exists */
 				if ( ! function_exists( 'curl_init' ) ) {
 
-					echo '<div class="error">
-								<p>This plugin requires the cURL PHP extension to be installed.</p>
-							</div>';
+					printf( '<div class="error"><p>%s</p></div>', esc_html__( 'This plugin requires the cURL PHP extension to be installed.', 'instagrate-to-wordpress' ) );
 
 				}
 
@@ -1124,7 +1122,9 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 			//Plugin link credit
 			if ( $pluginlink == true ) {
 
-				$post_body = $post_body . ' <br/><small>Posted by <a href="http://wordpress.org/extend/plugins/instagrate-to-wordpress/">Intagrate Lite</a></small>';
+				/* translators: %s: link to Intagrate Lite on wordpress.org */
+				$credit    = sprintf( __( 'Posted by %s', 'instagrate-to-wordpress' ), '<a href="http://wordpress.org/extend/plugins/instagrate-to-wordpress/">Intagrate Lite</a>' );
+				$post_body = $post_body . ' <br/><small>' . $credit . '</small>';
 			}
 
 			$debug .= "--------------Post Content: " . $post_body . ' -- ' . gmdate( DATE_RFC822 ) . "\n";
@@ -1345,7 +1345,7 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 							} else {
 
 
-								$msg       = 'Error: Instagram Servers Down';
+								$msg       = __( 'Error: Instagram Servers Down', 'instagrate-to-wordpress' );
 								$msg_class = 'itw_disconnected';
 								$loginUrl  = 'hide';
 
@@ -1362,7 +1362,7 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 								update_option( 'itw_userid', '' );
 								update_option( 'itw_manuallstid', '' );
 
-								$msg       = 'You did not approve the necessary API permissions when connecting to Instagram. Please reconnect.';
+								$msg       = __( 'You did not approve the necessary API permissions when connecting to Instagram. Please reconnect.', 'instagrate-to-wordpress' );
 								$msg_class = 'itw_disconnected';
 								$loginUrl  = $instagram->authorizeUrl( ITW_RETURN_URI );
 
@@ -1372,7 +1372,7 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 								update_option( 'itw_userid', '' );
 								update_option( 'itw_manuallstid', '' );
 
-								$msg       = 'You did not authorize the plugin to access your Instagram account. Please reconnect.';
+								$msg       = __( 'You did not authorize the plugin to access your Instagram account. Please reconnect.', 'instagrate-to-wordpress' );
 								$msg_class = 'itw_disconnected';
 								$loginUrl  = $instagram->authorizeUrl( ITW_RETURN_URI );
 							} else if ( $e->getMessage() != 'Error: Instagram Servers Down' ) {
@@ -1382,7 +1382,7 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 								update_option( 'itw_userid', '' );
 								update_option( 'itw_manuallstid', '' );
 
-								$msg       = 'The Instagram Authorisation token has expired - ';
+								$msg       = __( 'The Instagram Authorisation token has expired - ', 'instagrate-to-wordpress' );
 								$msg_class = 'itw_disconnected';
 								$loginUrl  = $instagram->authorizeUrl( ITW_RETURN_URI );
 
@@ -1412,13 +1412,15 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 			<?php if ( isset( $oldplugintest ) ): ?>
 				<div class="clear"></div>
 				<div class="itw_issue">
-					<p>
-						This plugin is a newer version of <b>InstaPost Press</b> which has been discontinued.</p>
-					<p>Please deactivate and delete <b>InstaPost Press</b>
-						<a href="<?php echo esc_url( itw_pluginsURL() . '#instapost-press' ) ?>">here</a>.
-					</p>
-					<p> Once done you can configure the settings of this plugin and begin to use it!
-					</p>
+					<p><?php
+						/* translators: %s: name of the discontinued plugin, InstaPost Press */
+						printf( esc_html__( 'This plugin is a newer version of %s which has been discontinued.', 'instagrate-to-wordpress' ), '<b>InstaPost Press</b>' );
+					?></p>
+					<p><?php
+						/* translators: 1: name of the discontinued plugin, InstaPost Press, 2: link to the Plugins screen */
+						printf( esc_html__( 'Please deactivate and delete %1$s %2$s.', 'instagrate-to-wordpress' ), '<b>InstaPost Press</b>', '<a href="' . esc_url( itw_pluginsURL() . '#instapost-press' ) . '">' . esc_html__( 'here', 'instagrate-to-wordpress' ) . '</a>' );
+					?></p>
+					<p><?php esc_html_e( 'Once done you can configure the settings of this plugin and begin to use it!', 'instagrate-to-wordpress' ); ?></p>
 				</div>
 			<?php elseif ( isset( $curltest ) ): ?>
 
@@ -1428,7 +1430,7 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 						<p>
 							<?php echo esc_html( $msg ) ?>
 							<?php if ( $loginUrl != 'hide' ): ?>
-								<a href="<?php echo esc_url( $loginUrl ); ?>">Log in</a>
+								<a href="<?php echo esc_url( $loginUrl ); ?>"><?php esc_html_e( 'Log in', 'instagrate-to-wordpress' ); ?></a>
 								<iframe id="logoutframe" src="https://instagram.com/accounts/
 logout/" width="0" height="0"></iframe>
 							<?php endif; ?>
@@ -1441,12 +1443,15 @@ logout/" width="0" height="0"></iframe>
 					<div class="loggedin">
 						<div class="itw_connected notice updated inline">
 							<p>
-								Connected to Instagram as <span><?php echo esc_html( $msg ); ?></span>
+								<?php
+								/* translators: %s: Instagram username */
+								printf( esc_html__( 'Connected to Instagram as %s', 'instagrate-to-wordpress' ), '<span>' . esc_html( $msg ) . '</span>' );
+								?>
 
 							</p>
 						</div>
 						<div class="logout">
-							<a href="<?php echo esc_url( itw_Instagram::logout_url() ); ?>">Log out</a>
+							<a href="<?php echo esc_url( itw_Instagram::logout_url() ); ?>"><?php esc_html_e( 'Log out', 'instagrate-to-wordpress' ); ?></a>
 						</div>
 					</div>
 					<div class="clear"></div>
@@ -1463,11 +1468,11 @@ logout/" width="0" height="0"></iframe>
 				<div id="itw_footer">
 
 					<div id="links">
-						<b>Intagrate Lite</b> | We hope you enjoy the plugin |
-						<a href="https://intagrate.io/?utm_source=insideplugin&amp;utm_medium=web&amp;utm_content=sidebar&amp;utm_campaign=intagrate-lite-plugin">Intagrate - more features</a> |
-						<a title="Follow on Twitter" href="http://twitter.com/polevaultweb">@polevaultweb</a> |
-						<a href="http://wordpress.org/extend/plugins/instagrate-to-wordpress/" title="Rate the Plugin on WordPress">Rate the Plugin ★★★★★</a> |
-						<a href="http://led24.de/iconset/">16px Icons</a>
+						<b>Intagrate Lite</b> | <?php esc_html_e( 'We hope you enjoy the plugin', 'instagrate-to-wordpress' ); ?> |
+						<a href="https://intagrate.io/?utm_source=insideplugin&amp;utm_medium=web&amp;utm_content=sidebar&amp;utm_campaign=intagrate-lite-plugin"><?php esc_html_e( 'Intagrate - more features', 'instagrate-to-wordpress' ); ?></a> |
+						<a title="<?php esc_attr_e( 'Follow on Twitter', 'instagrate-to-wordpress' ); ?>" href="http://twitter.com/polevaultweb">@polevaultweb</a> |
+						<a href="http://wordpress.org/extend/plugins/instagrate-to-wordpress/" title="<?php esc_attr_e( 'Rate the Plugin on WordPress', 'instagrate-to-wordpress' ); ?>"><?php esc_html_e( 'Rate the Plugin', 'instagrate-to-wordpress' ); ?> ★★★★★</a> |
+						<a href="http://led24.de/iconset/"><?php esc_html_e( '16px Icons', 'instagrate-to-wordpress' ); ?></a>
 					</div>
 
 				</div>
