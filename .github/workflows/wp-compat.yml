@@ -56,7 +56,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24" # wp-env 12 needs 22.13 or later
           package-manager-cache: false
 
       - uses: shivammathur/setup-php@v2
@@ -82,6 +82,8 @@ jobs:
           wp-env start
           wp-env run cli wp config set WP_DEBUG_LOG true --raw
           wp-env run cli wp config set WP_DEBUG_DISPLAY false --raw
+          # A known notice for "Check debug.log" to find, so an empty log can't pass.
+          wp-env run cli sh -c 'mkdir -p wp-content/mu-plugins && printf "%s\n" "<?php" "if ( isset( \$_GET[\"wp_compat_control\"] ) ) { trigger_error( \"wp-compat control notice\", E_USER_NOTICE ); }" > wp-content/mu-plugins/wp-compat-control.php'
           wp-env run cli wp core version --extra
           wp-env run cli php -v
 
@@ -113,6 +115,7 @@ jobs:
             if [ "$code" != 200 ] || grep -q 'critical error' "$PAGE"; then fail=1; fi
           }
           check ""
+          check "?wp_compat_control=1"
           # Logged out, wp-admin redirects (302), so a 200 below also proves the login.
           curl -sS -c "$JAR" -o /dev/null "$URL/wp-login.php"
           curl -sS -b "$JAR" -c "$JAR" -o /dev/null -d log=admin -d pwd=password -d testcookie=1 "$URL/wp-login.php"
@@ -128,6 +131,10 @@ jobs:
           wp-env run cli sh -c 'cat wp-content/debug.log 2>/dev/null || true' > "$LOG"
           echo "debug.log has $(wc -l < "$LOG") lines"
           cat "$LOG"
+          if ! grep -q 'wp-compat control notice' "$LOG"; then
+            echo "::error::The control notice isn't in debug.log, so PHP notices aren't being logged"
+            exit 1
+          fi
           echo "--- From $SLUG, or a WordPress deprecation or misuse notice:"
           if grep -E 'PHP (Fatal|Parse|Recoverable|Warning|Notice|Deprecated)' "$LOG" \
             | grep -E "/plugins/$SLUG/|is <strong>deprecated</strong>|is deprecated since|called <strong>incorrectly</strong>|called incorrectly"; then
