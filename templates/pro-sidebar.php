@@ -24,21 +24,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<div class="igp-upgrade-details">
 
 							<ul>
-								<li><?php esc_html_e( 'Unlimited Instagram accounts', 'instagrate-to-wordpress' ); ?></li>
-								<li><?php esc_html_e( 'Post Entire image history', 'instagrate-to-wordpress' ); ?></li>
-								<li><?php esc_html_e( 'Post Instagram Videos', 'instagrate-to-wordpress' ); ?></li>
-								<li><?php esc_html_e( 'Moderate media before they are posted', 'instagrate-to-wordpress' ); ?></li>
-								<li><?php esc_html_e( 'Expert Email support', 'instagrate-to-wordpress' ); ?></li>
-								<li><?php esc_html_e( 'Much much', 'instagrate-to-wordpress' ); ?> <a href="https://intagrate.io/features/?utm_source=insideplugin&amp;utm_medium=web&amp;utm_content=sidebar&amp;utm_campaign=intagrate-lite-plugin"><?php esc_html_e( 'more!', 'instagrate-to-wordpress' ); ?></a> </li>
+								<li><?php esc_html_e( 'Videos and Reels, with a video player', 'instagrate-to-wordpress' ); ?></li>
+								<li><?php esc_html_e( 'Carousels, with every photo and video', 'instagrate-to-wordpress' ); ?></li>
+								<li><?php esc_html_e( 'Your full Instagram history, not just recent posts', 'instagrate-to-wordpress' ); ?></li>
+								<li><?php esc_html_e( 'Multiple Instagram accounts', 'instagrate-to-wordpress' ); ?></li>
+								<li><?php esc_html_e( 'Moderation, hashtag filters and scheduled posting', 'instagrate-to-wordpress' ); ?></li>
+								<li><?php esc_html_e( 'Priority email support', 'instagrate-to-wordpress' ); ?></li>
 							</ul>
 
 							<p>
-								<a href="https://intagrate.io/?utm_source=insideplugin&amp;utm_medium=web&amp;utm_content=sidebar&amp;utm_campaign=intagrate-lite-plugin"><?php esc_html_e( 'Visit intagrate.io', 'instagrate-to-wordpress' ); ?> →</a>
+								<a href="https://intagrate.io/features/?utm_source=insideplugin&amp;utm_medium=web&amp;utm_content=sidebar&amp;utm_campaign=intagrate-lite-plugin"><?php esc_html_e( 'See all features', 'instagrate-to-wordpress' ); ?></a> |
+								<a href="https://intagrate.io/pricing/?utm_source=insideplugin&amp;utm_medium=web&amp;utm_content=sidebar&amp;utm_campaign=intagrate-lite-plugin"><?php esc_html_e( 'Pricing', 'instagrate-to-wordpress' ); ?></a>
 							</p>
 
 						</div>
 
-						<form method="post" action="https://sendy.polevaultweb.com/subscribe" target="_blank" class="subscribe block">
+						<form method="post" action="<?php echo esc_url( Intagrate_Lite_Optin_Notice::SUBSCRIBE_URL ); ?>" target="_blank" class="subscribe block">
 
 							<h2><?php /* translators: %d: the coupon's discount, a percentage */ printf( esc_html__( 'Get %d%% Off!', 'instagrate-to-wordpress' ), 20 ); ?></h2>
 
@@ -57,15 +58,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 								<input type="text" name="LastName" value="" placeholder="<?php esc_attr_e( 'Last Name', 'instagrate-to-wordpress' ); ?>">
 							</div>
 
-							<input type="hidden" name="list" value="gSSwmSVrDx7maZb9763bd8cg"/>
+							<input type="hidden" name="list" value="<?php echo esc_attr( Intagrate_Lite_Optin_Notice::SUBSCRIBE_LIST ); ?>"/>
 							<input type="hidden" name="subform" value="yes"/>
+							<?php // Sendy custom field "Source" on the coupon list: which form the subscriber used ?>
+							<input type="hidden" name="Source" value="sidebar"/>
 
 							<div class="field submit-button">
 								<input type="submit" class="button" value="<?php esc_attr_e( 'Send me the coupon', 'instagrate-to-wordpress' ); ?>">
 							</div>
 
 							<p class="promise">
-								<?php esc_html_e( 'We don\'t do spam and you can unsubscribe with 1-click anytime.', 'instagrate-to-wordpress' ); ?> </p>
+								<?php esc_html_e( "We don't do spam and you can unsubscribe with 1-click anytime.", 'instagrate-to-wordpress' ); ?> </p>
 						</form>
 					</div>
 				</div>

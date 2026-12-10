@@ -96,6 +96,12 @@ if ( ! function_exists( 'delete_option' ) ) {
 	}
 }
 
+if ( ! function_exists( 'delete_metadata' ) ) {
+	function delete_metadata( $meta_type, $object_id, $meta_key, $meta_value = '', $delete_all = false ) {
+		return true;
+	}
+}
+
 if ( ! function_exists( 'remove_action' ) ) {
 	function remove_action( $hook, $callback, $priority = 10 ) {
 		return true;
