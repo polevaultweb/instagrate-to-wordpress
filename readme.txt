@@ -4,7 +4,7 @@ Plugin URI: https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plu
 Author URI: https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite
 Tags: Instagram, Instagram feed, Instagram Photos, Instagram Posts, Instagram embed
 Requires at least: 4.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.5
 Stable Tag: 1.4.3
 License: GPLv3 or later
