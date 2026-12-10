@@ -178,6 +178,8 @@ class Intagrate_Lite_Optin_Notice {
 					<input type="text" id="itw-optin-name" name="name" value="<?php echo esc_attr( $user->first_name ); ?>" placeholder="<?php esc_attr_e( 'First Name', 'instagrate-to-wordpress' ); ?>">
 					<input type="hidden" name="list" value="<?php echo esc_attr( self::SUBSCRIBE_LIST ); ?>"/>
 					<input type="hidden" name="subform" value="yes"/>
+					<?php // Sendy custom field "Source" on the coupon list: which form the subscriber used ?>
+					<input type="hidden" name="Source" value="notice"/>
 					<input type="submit" class="button button-primary" value="<?php esc_attr_e( 'Send me the coupon', 'instagrate-to-wordpress' ); ?>">
 					<a href="<?php echo esc_url( $dismiss_url ); ?>" class="itw-optin-dismiss"><?php esc_html_e( 'No thanks', 'instagrate-to-wordpress' ); ?></a>
 				</p>

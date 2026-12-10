@@ -60,6 +60,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 							<input type="hidden" name="list" value="<?php echo esc_attr( Intagrate_Lite_Optin_Notice::SUBSCRIBE_LIST ); ?>"/>
 							<input type="hidden" name="subform" value="yes"/>
+							<?php // Sendy custom field "Source" on the coupon list: which form the subscriber used ?>
+							<input type="hidden" name="Source" value="sidebar"/>
 
 							<p class="field">
 								<input type="submit" class="button" value="<?php esc_attr_e( 'Send me the coupon', 'instagrate-to-wordpress' ); ?>">
