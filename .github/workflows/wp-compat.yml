@@ -1,0 +1,146 @@
+name: WordPress compatibility
+
+# Installs the plugin as it ships on a throwaway WordPress site (wp-env), on the
+# current and the previous WordPress release, each on PHP 8.3 and 8.6, then:
+#   1. lints every shipped PHP file, vendor/ included, with the site's own PHP.
+#      php -l passes files with compile-time deprecations (such as an optional
+#      parameter before a required one), so those lines fail the step too;
+#   2. activates the plugin, loads the front end and the plugin's admin pages
+#      logged in, and runs due cron events;
+#   3. fails on any PHP error, warning, notice or deprecation logged from the
+#      plugin's own files, and on any WordPress "deprecated" or "called
+#      incorrectly" notice. Other core messages are shown but don't fail it.
+# lint.log and debug.log are uploaded as an artifact either way.
+#
+# Against another WordPress, such as a beta before bumping Tested up to:
+#   gh workflow run wp-compat.yml --ref develop -f wp=7.3-beta1
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      wp:
+        description: "WordPress version to test, as in wordpress.org/wordpress-<version>.zip (7.3-beta1, 7.2.1). Empty tests the default pair."
+        required: false
+        default: ""
+
+concurrency:
+  group: wp-compat-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SLUG: instagrate-to-wordpress
+  # Space-separated, relative to wp-admin/. Each must return 200 when logged in.
+  ADMIN_PAGES: >-
+    index.php
+    plugins.php
+    options-general.php?page=instagratetowordpress
+
+jobs:
+  compat:
+    name: WP ${{ matrix.wp }}, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # latest is the current release, from the wordpress Docker image. The
+        # pinned one is the previous release, to compare against: move it on
+        # when a new major ships.
+        wp: ${{ fromJSON( inputs.wp && format('["{0}"]', inputs.wp) || '["latest", "7.1.5"]' ) }}
+        php: ["8.3", "8.6"]
+    env:
+      WP_ENV_PHP_VERSION: ${{ matrix.php }}
+      WP_ENV_CORE: ${{ matrix.wp != 'latest' && format('https://wordpress.org/wordpress-{0}.zip', matrix.wp) || '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          package-manager-cache: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+          coverage: none
+
+      # The release build (WPUserManager/.github deploy.yml, "distignore"):
+      # composer without dev packages, then everything .distignore keeps, in a
+      # folder named after the slug, because wp-env mounts it under that name.
+      - name: Build the plugin as it ships
+        run: |
+          composer install --no-dev --optimize-autoloader --ignore-platform-reqs --no-interaction --no-progress
+          mkdir -p "$RUNNER_TEMP/$SLUG"
+          rsync -a --exclude-from=.distignore --exclude='/.git' --exclude='/release' ./ "$RUNNER_TEMP/$SLUG/"
+
+      - name: Start WordPress
+        id: wp
+        working-directory: ${{ runner.temp }}/${{ env.SLUG }}
+        run: |
+          npm install -g @wordpress/env@12
+          wp-env start
+          wp-env run cli wp config set WP_DEBUG_LOG true --raw
+          wp-env run cli wp config set WP_DEBUG_DISPLAY false --raw
+          wp-env run cli wp core version --extra
+          wp-env run cli php -v
+
+      - name: Lint every PHP file
+        working-directory: ${{ runner.temp }}/${{ env.SLUG }}
+        run: |
+          LOG="$RUNNER_TEMP/lint.log"
+          wp-env run cli sh -c "find wp-content/plugins/$SLUG -name '*.php' -print0 | xargs -0 -n1 php -l" > "$LOG" 2>&1 && status=0 || status=$?
+          echo "$(grep -c '^No syntax errors detected' "$LOG") files without syntax errors"
+          grep -v '^No syntax errors detected' "$LOG" || true
+          if [ "$status" != 0 ] || grep -qE 'Deprecated|Warning|Parse error|Fatal error' "$LOG"; then
+            echo "::error::php -l reported problems, listed above"
+            exit 1
+          fi
+
+      - name: Activate, load pages and run cron
+        if: ${{ !cancelled() && steps.wp.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/${{ env.SLUG }}
+        run: |
+          set -f # page paths contain ?
+          wp-env run cli wp plugin activate "$SLUG"
+          URL=http://localhost:8888
+          JAR="$RUNNER_TEMP/cookies.txt"
+          PAGE="$RUNNER_TEMP/page.html"
+          fail=0
+          check() {
+            code=$(curl -sS -b "$JAR" -c "$JAR" -o "$PAGE" -w '%{http_code}' "$URL/$1")
+            echo "$code /$1"
+            if [ "$code" != 200 ] || grep -q 'critical error' "$PAGE"; then fail=1; fi
+          }
+          check ""
+          # Logged out, wp-admin redirects (302), so a 200 below also proves the login.
+          curl -sS -c "$JAR" -o /dev/null "$URL/wp-login.php"
+          curl -sS -b "$JAR" -c "$JAR" -o /dev/null -d log=admin -d pwd=password -d testcookie=1 "$URL/wp-login.php"
+          for page in $ADMIN_PAGES; do check "wp-admin/$page"; done
+          wp-env run cli wp cron event run --due-now
+          [ "$fail" = 0 ] || { echo "::error::A page didn't return 200, listed above"; exit 1; }
+
+      - name: Check debug.log
+        if: ${{ !cancelled() && steps.wp.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/${{ env.SLUG }}
+        run: |
+          LOG="$RUNNER_TEMP/debug.log"
+          wp-env run cli sh -c 'cat wp-content/debug.log 2>/dev/null || true' > "$LOG"
+          echo "debug.log has $(wc -l < "$LOG") lines"
+          cat "$LOG"
+          echo "--- From $SLUG, or a WordPress deprecation or misuse notice:"
+          if grep -E 'PHP (Fatal|Parse|Recoverable|Warning|Notice|Deprecated)' "$LOG" \
+            | grep -E "/plugins/$SLUG/|is <strong>deprecated</strong>|is deprecated since|called <strong>incorrectly</strong>|called incorrectly"; then
+            echo "::error::PHP or WordPress notices to fix, listed above"
+            exit 1
+          fi
+          echo "None"
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: logs-wp${{ matrix.wp }}-php${{ matrix.php }}
+          path: |
+            ${{ runner.temp }}/lint.log
+            ${{ runner.temp }}/debug.log
+          if-no-files-found: ignore
