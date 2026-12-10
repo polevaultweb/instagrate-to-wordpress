@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e09354a4c5ec3a9684dfe26df98a2c64",
+    "content-hash": "388f8503f932e3da02a97b1aa9f49df6",
     "packages": [
         {
             "name": "polevaultweb/wp-oauth2",
-            "version": "dev-fix/368-instance-per-plugin",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/polevaultweb/wp-oauth2.git",
-                "reference": "89909ca52bf7c8b5e842477bb9e9981fd149d7cd"
+                "reference": "a0daa4eba4690be1859c542fc4b13ef36742fe3b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/polevaultweb/wp-oauth2/zipball/89909ca52bf7c8b5e842477bb9e9981fd149d7cd",
-                "reference": "89909ca52bf7c8b5e842477bb9e9981fd149d7cd",
+                "url": "https://api.github.com/repos/polevaultweb/wp-oauth2/zipball/a0daa4eba4690be1859c542fc4b13ef36742fe3b",
+                "reference": "a0daa4eba4690be1859c542fc4b13ef36742fe3b",
                 "shasum": ""
             },
             "type": "library",
@@ -39,9 +39,9 @@
             "description": "WordPress library for connecting to services via oAuth from inside a WordPress plugin.",
             "support": {
                 "issues": "https://github.com/polevaultweb/wp-oauth2/issues",
-                "source": "https://github.com/polevaultweb/wp-oauth2/tree/fix/368-instance-per-plugin"
+                "source": "https://github.com/polevaultweb/wp-oauth2/tree/3.0.0"
             },
-            "time": "2026-11-25T11:15:27+00:00"
+            "time": "2026-12-10T19:08:33+00:00"
         }
     ],
     "packages-dev": [
@@ -296,9 +296,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "polevaultweb/wp-oauth2": 20
-    },
+    "stability-flags": [],
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": [],
