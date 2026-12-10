@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="metabox-holder">
 		<div class="meta-box-sortables ui-sortable">
 			<div id="images" class="postbox">
-				<h3 class='hndle'><span>Instagram Feed -<small> Most recent at top</small></span>
+				<h3 class='hndle'><span><?php esc_html_e( 'Instagram Feed', 'instagrate-to-wordpress' ); ?> -<small> <?php esc_html_e( 'Most recent at top', 'instagrate-to-wordpress' ); ?></small></span>
 				</h3>
 				<div class="inside">
 					<?php foreach ( $feed->data as $item ): ?>
