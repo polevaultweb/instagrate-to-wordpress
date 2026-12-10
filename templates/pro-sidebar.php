@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="igp-sidebar">
 
 					<a class="igp-banner" href="https://intagrate.io/?utm_source=insideplugin&amp;utm_medium=web&amp;utm_content=sidebar&amp;utm_campaign=intagrate-lite-plugin">
-						<img src="<?php echo esc_url( instagrate_to_wordpress::image('pro-banner.png' ) ); ?>">
+						<img src="<?php echo esc_url( instagrate_to_wordpress::image('pro-banner.png' ) ); ?>" alt="<?php esc_attr_e( 'Upgrade to Intagrate', 'instagrate-to-wordpress' ); ?>">
 					</a>
 
 					<div class="inside">
@@ -41,10 +41,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 						<form method="post" action="<?php echo esc_url( Intagrate_Lite_Optin_Notice::SUBSCRIBE_URL ); ?>" target="_blank" class="subscribe block">
 
-							<h2><?php esc_html_e( 'Get 20% Off!', 'instagrate-to-wordpress' ); ?></h2>
+							<h2><?php /* translators: %d: the coupon's discount, a percentage */ printf( esc_html__( 'Get %d%% Off!', 'instagrate-to-wordpress' ), 20 ); ?></h2>
 
 							<p class="intro">
-								<?php esc_html_e( 'Submit your name and email and we’ll send you a coupon for 20% off your upgrade.', 'instagrate-to-wordpress' ); ?> </p>
+								<?php /* translators: %d: the coupon's discount, a percentage */ printf( esc_html__( 'Submit your name and email and we’ll send you a coupon for %d%% off your upgrade.', 'instagrate-to-wordpress' ), 20 ); ?> </p>
 
 							<div class="field">
 								<input type="email" name="email" value="" placeholder="<?php esc_attr_e( 'Your Email', 'instagrate-to-wordpress' ); ?>">

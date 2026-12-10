@@ -166,7 +166,10 @@ class Intagrate_Lite_Optin_Notice {
 		?>
 		<div class="notice notice-info is-dismissible itw-optin-notice" data-nonce="<?php echo esc_attr( wp_create_nonce( self::DISMISS_ACTION ) ); ?>">
 			<p><strong><?php esc_html_e( 'Intagrate Lite:', 'instagrate-to-wordpress' ); ?></strong> <?php esc_html_e( 'Your Instagram posts are now arriving in WordPress.', 'instagrate-to-wordpress' ); ?></p>
-			<p><?php esc_html_e( 'Get 20% off Intagrate Pro: videos and Reels, your full post history, multiple accounts.', 'instagrate-to-wordpress' ); ?></p>
+			<p><?php
+				/* translators: %d: the coupon's discount, a percentage */
+				printf( esc_html__( 'Get %d%% off Intagrate Pro: videos and Reels, your full post history, multiple accounts.', 'instagrate-to-wordpress' ), 20 );
+			?></p>
 			<form method="post" action="<?php echo esc_url( self::SUBSCRIBE_URL ); ?>" target="_blank" class="itw-optin-form">
 				<p>
 					<label class="screen-reader-text" for="itw-optin-email"><?php esc_html_e( 'Your Email', 'instagrate-to-wordpress' ); ?></label>

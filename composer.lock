@@ -4,26 +4,26 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "224d02b32272836ad73283d018cdc094",
+    "content-hash": "388f8503f932e3da02a97b1aa9f49df6",
     "packages": [
         {
             "name": "polevaultweb/wp-oauth2",
-            "version": "dev-more-configurable",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/polevaultweb/wp-oauth2.git",
-                "reference": "ca7290d43e61c7fdb09d6a956be349a1926bdb97"
+                "reference": "a0daa4eba4690be1859c542fc4b13ef36742fe3b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/polevaultweb/wp-oauth2/zipball/ca7290d43e61c7fdb09d6a956be349a1926bdb97",
-                "reference": "ca7290d43e61c7fdb09d6a956be349a1926bdb97",
+                "url": "https://api.github.com/repos/polevaultweb/wp-oauth2/zipball/a0daa4eba4690be1859c542fc4b13ef36742fe3b",
+                "reference": "a0daa4eba4690be1859c542fc4b13ef36742fe3b",
                 "shasum": ""
             },
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Polevaultweb\\WPOAuth2\\": "src/"
+                    "Polevaultweb\\WPOAuth2\\V3\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -39,9 +39,9 @@
             "description": "WordPress library for connecting to services via oAuth from inside a WordPress plugin.",
             "support": {
                 "issues": "https://github.com/polevaultweb/wp-oauth2/issues",
-                "source": "https://github.com/polevaultweb/wp-oauth2/tree/more-configurable"
+                "source": "https://github.com/polevaultweb/wp-oauth2/tree/3.0.0"
             },
-            "time": "2023-12-11T16:30:10+00:00"
+            "time": "2026-12-10T19:08:33+00:00"
         }
     ],
     "packages-dev": [
@@ -296,9 +296,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "polevaultweb/wp-oauth2": 20
-    },
+    "stability-flags": [],
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": [],
