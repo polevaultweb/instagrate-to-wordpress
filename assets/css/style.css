@@ -34,47 +34,119 @@ clear:both;
 	float: right;
 	max-width:400px;
 }
-.igp-banner img {
-	width: 100%;
+/* Upgrade box in the sidebar */
+.itw-upgrade .inside {
+	padding: 4px 16px 16px;
 }
 
-.igp-upgrade-details ul {
-	margin-top: 0;
-	margin-left: 16px;
-	list-style-type: disc;
-	font-size: 14px;
-	font-weight: 500;
-}
-.igp-sidebar .subscribe h2 {
-	padding: 0;
-	margin: 0;
-	margin-bottom: 0.5em;
-	color: #666;
-	font-size: 20px;
-	line-height: 1.2em;
-	float: none;
-}
-
-.igp-sidebar .subscribe .field {
-	margin-bottom: 0.5em;
-}
-
-.igp-sidebar .subscribe .field input[type=text], .igp-sidebar .subscribe .field input[type=email] {
-	width: 100%;
-}
-.igp-sidebar .subscribe .intro {
-	margin-bottom: 1em;
+.itw-upgrade-headline {
+	margin: 8px 0 12px;
+	font-size: 16px;
+	font-weight: 600;
 	line-height: 1.4;
 }
 
-.igp-banner h1 {
-	font-size: 28px;
-	font-weight: 200;
-	margin: 0;
+.itw-upgrade-list {
+	margin: 0 0 16px;
+}
+
+.itw-upgrade-list li {
+	position: relative;
+	margin-bottom: 6px;
+	padding-left: 22px;
+	line-height: 1.4;
+}
+
+.itw-upgrade-list li:before {
+	content: "\2713";
 	position: absolute;
-	top: 25px;
-	left: 20px;
-	text-decoration: none;
+	left: 0;
+	color: #00a32a;
+	font-weight: 700;
+}
+
+.itw-upgrade .itw-upgrade-button {
+	display: block;
+	width: 100%;
+	padding: 6px 12px;
+	font-size: 15px;
+	text-align: center;
+}
+
+.itw-upgrade-cta {
+	margin: 0 0 8px;
+}
+
+.itw-upgrade-small {
+	margin: 0 0 16px;
+	color: #50575e;
+	font-size: 12px;
+	text-align: center;
+}
+
+.itw-upgrade-quote {
+	margin: 0 0 16px;
+	padding: 8px 12px;
+	border-left: 3px solid #dcdcde;
+	background: #f6f7f7;
+}
+
+.itw-upgrade-quote p {
+	margin: 0 0 4px;
+	font-style: italic;
+}
+
+.itw-upgrade-quote cite {
+	color: #50575e;
+	font-size: 12px;
+	font-style: normal;
+}
+
+.itw-upgrade-email summary {
+	cursor: pointer;
+	color: #2271b1;
+}
+
+.itw-upgrade-email .subscribe {
+	margin-top: 8px;
+}
+
+.itw-upgrade-email .field {
+	margin: 0 0 8px;
+}
+
+.itw-upgrade-email input[type=text],
+.itw-upgrade-email input[type=email] {
+	width: 100%;
+}
+
+/* What Pro would post, above and on the feed */
+.itw-feed-upgrade {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 12px;
+	padding: 10px 12px;
+	border-left: 4px solid #2271b1;
+	background: #f0f6fc;
+}
+
+.itw-feed-upgrade p {
+	flex: 1;
+	margin: 0;
+}
+
+.itw-media-badge {
+	position: absolute;
+	z-index: 4;
+	bottom: 4px;
+	left: 4px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: rgba(0, 0, 0, 0.75);
+	color: #fff;
+	font-size: 11px;
+	line-height: 1.6;
 }
 
 body.settings_page_instagratetowordpress .metabox-holder {

@@ -45,6 +45,19 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 
 		const TOKEN_REFRESH_HOOK = 'itw_refresh_access_token';
 
+		/**
+		 * Sellwire discount code for each place Lite links to Intagrate Pro, so the
+		 * code's use count shows which placement sold. Each is a 20% code. A static
+		 * property, not a constant, because Lite supports PHP 5.5.
+		 */
+		protected static $upgrade_codes = array(
+			'sidebar' => 'LITESIDEBAR',
+			'feed'    => 'LITEFEED',
+		);
+
+		/** Lowest Intagrate Pro price, shown beside the upgrade button. */
+		const PRO_PRICE_FROM = '$55';
+
 		/* Plugin loading method */
 		public static function load_plugin() {
 						//settings menu
@@ -80,6 +93,28 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 
 			add_options_page( 'Intagrate Lite', 'Intagrate Lite', 'manage_options', ITW_PLUGIN_SETTINGS, __CLASS__ . '::settings_page' );
 
+		}
+
+		/**
+		 * Link to Intagrate Pro's pricing, with the placement's discount code and UTM tags.
+		 *
+		 * @param string $placement A key of $upgrade_codes, which also names it in the UTM tags.
+		 *
+		 * @return string
+		 */
+		public static function upgrade_url( $placement ) {
+			$args = array(
+				'utm_source'   => 'insideplugin',
+				'utm_medium'   => 'web',
+				'utm_content'  => $placement,
+				'utm_campaign' => 'intagrate-lite-plugin',
+			);
+
+			if ( isset( self::$upgrade_codes[ $placement ] ) ) {
+				$args = array( 'pc' => self::$upgrade_codes[ $placement ] ) + $args;
+			}
+
+			return 'https://intagrate.io/pricing/?' . http_build_query( $args, '', '&' );
 		}
 
 		public static function image( $file ) {
