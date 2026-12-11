@@ -18,7 +18,7 @@ class Intagrate_Lite_Optin_Notice {
 	 * The mailing list the coupon forms subscribe to, here and in the settings
 	 * page sidebar. Double opt-in: Sendy emails the coupon once the address is confirmed.
 	 */
-	const SUBSCRIBE_URL  = 'https://sendy.polevaultweb.com/subscribe';
+	const SUBSCRIBE_URL  = 'https://s.intagrate.io/subscribe';
 	const SUBSCRIBE_LIST = 'gSSwmSVrDx7maZb9763bd8cg';
 
 	/**
