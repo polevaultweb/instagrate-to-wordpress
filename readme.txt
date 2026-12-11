@@ -4,9 +4,9 @@ Plugin URI: https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plu
 Author URI: https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite
 Tags: Instagram, Instagram feed, Instagram Photos, Instagram Posts, Instagram embed
 Requires at least: 4.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.5
-Stable Tag: 1.4.3
+Stable Tag: 1.5.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -124,6 +124,19 @@ You can use the built in installer and upgrader, or you can install the plugin m
 If you have to upgrade manually simply repeat the installation steps and re-enable the plugin.
 
 == Changelog ==
+
+= 1.5.0 =
+Release Date: Dec 11th, 2026
+
+* New: The plugin's screens can be translated, so translate.wordpress.org can offer it in your language
+* New: Intagrate Lite and Intagrate can be active on the same site, each with its own Instagram connection
+* New: The Instagram connection is refreshed once a day, so it no longer expires on a site that hasn't posted for a while
+* New: A notice tells you when the connection to Instagram has expired, with a link to log in again
+* New: The Instagram feed on the settings page marks videos and carousels, which Intagrate Lite can't post in full
+* New: After Intagrate Lite creates its first post, a one-time notice on the Dashboard, Plugins and Posts screens offers a 20% coupon for Intagrate. Each user can dismiss it for good, and nothing is sent unless you submit the form
+* Tweak: A simpler upgrade box on the settings page
+* Fix: A failed image download no longer stops the posting run on PHP 8
+* Tested with WordPress 7.2
 
 = 1.4.3 =
 Release Date: Oct 6th, 2026
@@ -335,7 +348,7 @@ Release Date: December 13th, 2018
 
 == External services ==
 
-This plugin connects to two external services. Both are needed to log in to Instagram and to fetch your Instagram posts.
+This plugin connects to two external services to log in to Instagram and to fetch your Instagram posts, and to a third only if you ask for a coupon.
 
 **Intagrate login service (l.intagrate.io)**
 
@@ -355,6 +368,15 @@ Provided by Meta Platforms, Inc. Your site uses it to read the connected Instagr
 * Instagram's login page is also loaded in your browser when you connect an account.
 
 [Instagram terms of use](https://help.instagram.com/581066165581870), [Instagram privacy policy](https://privacycenter.instagram.com/policy), [Meta platform terms](https://developers.facebook.com/terms/).
+
+**Intagrate mailing list (sendy.polevaultweb.com)**
+
+Run by the plugin's author. The settings page sidebar, and a notice shown once after the plugin's first post, offer a 20% coupon for Intagrate.
+
+* Only when you submit one of these forms, your browser sends the email address and name you entered to sendy.polevaultweb.com, which emails you to confirm your address and then sends the coupon.
+* The notice fills in your WordPress email address and first name for you to check, but sends nothing until you submit it. Nothing is sent from your site in the background.
+
+[Terms and conditions](https://intagrate.io/terms-conditions/), [privacy policy](https://intagrate.io/privacy-policy/).
 
 == Screenshots ==
 

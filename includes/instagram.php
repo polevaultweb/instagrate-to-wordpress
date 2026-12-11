@@ -3,16 +3,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use Polevaultweb\WPOAuth2\WPOAuth2;
+use Polevaultweb\WPOAuth2\V3\WPOAuth2;
 
 class itw_Instagram {
+
+	/**
+	 * Names Lite's WPOAuth2 instance, its login key transient and its filters
+	 */
+	const OAUTH_INSTANCE = 'intagrate_lite';
 
 	protected $client_id = '827131036205995';
 	protected $redirect_uri = 'https://l.intagrate.io/';
 	protected $access_token;
 
 	/**
-	 * @var Polevaultweb\WPOAuth2\WPOAuth2
+	 * @var Polevaultweb\WPOAuth2\V3\WPOAuth2
 	 */
 	protected static $wpoauth;
 
@@ -31,8 +36,9 @@ class itw_Instagram {
 	}
 
 	public static function load_admin() {
-		add_filter( 'pvw_wp_oauth2_provider_display_name', __CLASS__ . '::pvw_wp_oauth2_provider_display_name' );
-		self::$wpoauth = WPOAuth2::instance( 'https://l.intagrate.io/', Intagrate_Lite_Instagram_Access_Token::class );
+		// Lite's own WPOAuth2 instance, so Intagrate (Pro) running on the same site can't take over its login or token
+		self::$wpoauth = WPOAuth2::instance( 'https://l.intagrate.io/', Intagrate_Lite_Instagram_Access_Token::class, self::OAUTH_INSTANCE );
+		add_filter( self::$wpoauth->get_filter_name( 'provider_display_name' ), __CLASS__ . '::pvw_wp_oauth2_provider_display_name' );
 		self::$wpoauth->register_admin_handler(  ITW_RETURN_URI );
 	}
 
@@ -61,6 +67,11 @@ class itw_Instagram {
 			return false;
 		}
 
+		if ( self::is_token_expired() ) {
+			// Instagram won't refresh an expired token, so don't ask l.intagrate.io. It needs reconnecting.
+			return false;
+		}
+
 		// Instagram only refreshes a token that hasn't expired, so refresh in its last week
 		if ( ( time() + WEEK_IN_SECONDS ) < $expires ) {
 			return $token;
@@ -68,12 +79,30 @@ class itw_Instagram {
 
 		$new_token = self::$wpoauth->refresh_access_token( $this->client_id, 'instagram-facebook' );
 
-		if ( ! $new_token && time() < $expires ) {
+		if ( ! $new_token ) {
 			// Refresh failed but the current token is still valid, try again next time
 			return $token;
 		}
 
 		return $new_token;
+	}
+
+	/**
+	 * Has the Instagram token expired?
+	 *
+	 * Reconnecting saves a new token and expiry, which clears this.
+	 *
+	 * @return bool
+	 */
+	public static function is_token_expired() {
+		$token   = get_option( 'itw_accesstoken' );
+		$expires = get_option( 'itw_accesstoken_expires' );
+
+		if ( empty( $token ) || empty( $expires ) ) {
+			return false;
+		}
+
+		return time() >= (int) $expires;
 	}
 
 	/**
