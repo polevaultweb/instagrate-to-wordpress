@@ -6,7 +6,7 @@ Tags: Instagram, Instagram feed, Instagram Photos, Instagram Posts, Instagram em
 Requires at least: 4.2
 Tested up to: 7.2
 Requires PHP: 5.5
-Stable Tag: 1.4.3
+Stable Tag: 1.5.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -125,10 +125,18 @@ If you have to upgrade manually simply repeat the installation steps and re-enab
 
 == Changelog ==
 
-= Unreleased =
+= 1.5.0 =
+Release Date: Dec 11th, 2026
 
+* New: The plugin's screens can be translated, so translate.wordpress.org can offer it in your language
+* New: Intagrate Lite and Intagrate can be active on the same site, each with its own Instagram connection
+* New: The Instagram connection is refreshed once a day, so it no longer expires on a site that hasn't posted for a while
+* New: A notice tells you when the connection to Instagram has expired, with a link to log in again
+* New: The Instagram feed on the settings page marks videos and carousels, which Intagrate Lite can't post in full
 * New: After Intagrate Lite creates its first post, a one-time notice on the Dashboard, Plugins and Posts screens offers a 20% coupon for Intagrate. Each user can dismiss it for good, and nothing is sent unless you submit the form
-* Tweak: The upgrade sidebar on the settings page lists what Intagrate adds today, and its text can be translated
+* Tweak: A simpler upgrade box on the settings page
+* Fix: A failed image download no longer stops the posting run on PHP 8
+* Tested with WordPress 7.2
 
 = 1.4.3 =
 Release Date: Oct 6th, 2026
