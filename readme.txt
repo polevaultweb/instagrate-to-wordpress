@@ -125,6 +125,10 @@ If you have to upgrade manually simply repeat the installation steps and re-enab
 
 == Changelog ==
 
+= Unreleased =
+
+* Tweak: The coupon forms send to the Intagrate mailing list at s.intagrate.io
+
 = 1.5.0 =
 Release Date: Dec 11th, 2026
 
@@ -369,11 +373,11 @@ Provided by Meta Platforms, Inc. Your site uses it to read the connected Instagr
 
 [Instagram terms of use](https://help.instagram.com/581066165581870), [Instagram privacy policy](https://privacycenter.instagram.com/policy), [Meta platform terms](https://developers.facebook.com/terms/).
 
-**Intagrate mailing list (sendy.polevaultweb.com)**
+**Intagrate mailing list (s.intagrate.io)**
 
 Run by the plugin's author. The settings page sidebar, and a notice shown once after the plugin's first post, offer a 20% coupon for Intagrate.
 
-* Only when you submit one of these forms, your browser sends the email address and name you entered to sendy.polevaultweb.com, which emails you to confirm your address and then sends the coupon.
+* Only when you submit one of these forms, your browser sends the email address and name you entered to s.intagrate.io, which emails you to confirm your address and then sends the coupon.
 * The notice fills in your WordPress email address and first name for you to check, but sends nothing until you submit it. Nothing is sent from your site in the background.
 
 [Terms and conditions](https://intagrate.io/terms-conditions/), [privacy policy](https://intagrate.io/privacy-policy/).
