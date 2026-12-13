@@ -388,10 +388,6 @@ Run by the plugin's author. The settings page sidebar, and a notice shown once a
 2. Screenshot of the WordPress blog post settings.
 3. Screenshot of more of the WordPress blog post settings.
 
-== Upgrade Notice ==
-
-Please note this plugin supersedes InstaPost Press, which has been discontinued because of a naming conflict. If you installed this plugin you will need to deactivate it before you can use this new plugin. Instagrate to WordPress has new features and will continue to be developed.
-
 == Disclaimer ==
 
 This plugin uses the Instagram(tm) API and is not endorsed or certified by Instagram or Facebook. All Instagram(tm) logos and trademarks are the property of Meta Platforms, Inc.
