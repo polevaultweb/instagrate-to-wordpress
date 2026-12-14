@@ -3,7 +3,7 @@ Contributors: polevaultweb
 Plugin URI: https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite
 Author URI: https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite
 Tags: Instagram, Instagram feed, Instagram Photos, Instagram Posts, Instagram embed
-Requires at least: 4.2
+Requires at least: 4.6
 Tested up to: 7.2
 Requires PHP: 5.5
 Stable Tag: 1.5.0
@@ -387,10 +387,6 @@ Run by the plugin's author. The settings page sidebar, and a notice shown once a
 1. Screenshot of the Instagram images feed
 2. Screenshot of the WordPress blog post settings.
 3. Screenshot of more of the WordPress blog post settings.
-
-== Upgrade Notice ==
-
-Please note this plugin supersedes InstaPost Press, which has been discontinued because of a naming conflict. If you installed this plugin you will need to deactivate it before you can use this new plugin. Instagrate to WordPress has new features and will continue to be developed.
 
 == Disclaimer ==
 
