@@ -1476,8 +1476,6 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 							<?php echo esc_html( $msg ) ?>
 							<?php if ( $loginUrl != 'hide' ): ?>
 								<a href="<?php echo esc_url( $loginUrl ); ?>"><?php esc_html_e( 'Log in', 'instagrate-to-wordpress' ); ?></a>
-								<iframe id="logoutframe" src="https://instagram.com/accounts/
-logout/" width="0" height="0"></iframe>
 							<?php endif; ?>
 						</p>
 					</div>
