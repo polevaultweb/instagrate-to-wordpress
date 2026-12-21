@@ -56,7 +56,7 @@ Nope, Intagrate is 100% compatible with the [new Facebook Instagram API](https:/
 
 Yes, you can. It defaults to the Instagram image title, but you can add custom text and embed the Instagram title using the `%%title%%` tag.
 
-The [Pro version](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) allows you to restrict the length of the caption.
+The [Pro version](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) lets you limit the length of the title, in characters or words.
 
 **Can I customize the content of the post?**
 
@@ -64,23 +64,22 @@ Yep, It defaults to the Instagram image, but you can add custom text and embed t
 
 You can also select the post category, format, and author.
 
-The [Pro version](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) gives your lots more template tags to use.
+The [Pro version](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) gives you lots more template tags to use.
 
 **What's this about Pro?**
 
 Glad you asked! [Intagrate](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) is the pro version of the plugin, which offers so much more. Here's what you get over free:
 
-* Priority email support
-* Connect your Instagram account and access your complete Instagram media history. Post your Instagram images and videos and save them to the media library - own your images forever.
-* Post Instagram Videos
-* Instagram videos can be posted to your WordPress site and displayed with a fully responsive HTML5 video player.
-* Full support for Instagram's new multi images and videos in one post feature.
-* Connect as many Instagram accounts as you want, with the same or different posting configuration. The possibilities are endless.
-* Complete control over which images are posted with a dedicated moderation page.
-* Powerful hashtag filtering of your image and video stream allowing you to filter on multiple hashtags as well as excluding images with certain hashtags.
-* Custom Post Type support. Post images as posts, pages and custom post types
-* Multisite support
-* Tagging your Instagram images? Turn these hashtags into WordPress tags or another custom taxonomy.
+* Post Instagram videos and Reels as video posts, with a responsive video player.
+* Post carousels in full, with every photo and video, as a slider or one after another, using the `%%carousel%%` template tag.
+* Post your full Instagram history, not just your recent posts: load older posts into the plugin and publish them too.
+* Connect as many Instagram accounts as you want, each with its own posting settings.
+* Moderate your Instagram posts and choose which ones are published.
+* Filter by hashtag: only post media with certain hashtags, or leave out media with others.
+* Turn your Instagram hashtags into WordPress tags or another taxonomy.
+* Scheduled posting, from hourly to monthly.
+* Group several Instagram posts into one WordPress post, or add them all to the same post.
+* Priority email support.
 
 [I'm sold! Show me Intagrate](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite)
 
@@ -128,6 +127,7 @@ If you have to upgrade manually simply repeat the installation steps and re-enab
 = Unreleased =
 
 * Tweak: The coupon forms send to the Intagrate mailing list at s.intagrate.io
+* Tweak: The readme lists what Intagrate adds today
 
 = 1.5.0 =
 Release Date: Dec 11th, 2026
