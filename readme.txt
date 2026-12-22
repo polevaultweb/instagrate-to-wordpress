@@ -126,6 +126,7 @@ If you have to upgrade manually simply repeat the installation steps and re-enab
 
 = Unreleased =
 
+* New: Site Health checks for the Instagram connection, the daily token refresh and Intagrate Pro being active too, and an Intagrate Lite section in Site Health > Info
 * Tweak: The coupon forms send to the Intagrate mailing list at s.intagrate.io
 * Tweak: The readme lists what Intagrate adds today
 

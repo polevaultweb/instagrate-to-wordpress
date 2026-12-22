@@ -86,6 +86,9 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 
 			//coupon notice after the first post
 			Intagrate_Lite_Optin_Notice::load();
+
+			//Site Health checks and info, WordPress 5.2+
+			Intagrate_Lite_Site_Health::load();
 		}
 
 		/* Add menu item for plugin to Settings Menu */
@@ -1545,6 +1548,7 @@ if ( class_exists( "instagrate_to_wordpress" ) ) {
 		require_once ITW_PLUGIN_PATH . 'includes/class-http.php';
 		require_once ITW_PLUGIN_PATH . 'includes/class-wpoauth-access-token.php';
 		require_once ITW_PLUGIN_PATH . 'includes/class-optin-notice.php';
+		require_once ITW_PLUGIN_PATH . 'includes/class-site-health.php';
 
 		// Load plugin
 		instagrate_to_wordpress::load_plugin();
