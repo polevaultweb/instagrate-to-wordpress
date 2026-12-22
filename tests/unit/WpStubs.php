@@ -1,8 +1,9 @@
 <?php
 /**
  * WordPress functions the plugin calls while it runs rather than as it loads:
- * options, the current user's capabilities, translation, escaping and cron. Tests set
- * WP_Stubs::$options and WP_Stubs::$capabilities, and call WP_Stubs::reset().
+ * options, the current user's capabilities, translation, escaping, cron and AJAX
+ * responses. Tests set WP_Stubs::$options and WP_Stubs::$capabilities, and call
+ * WP_Stubs::reset().
  */
 class WP_Stubs {
 
@@ -21,11 +22,15 @@ class WP_Stubs {
 	/** @var array Site transients, name => value. */
 	public static $site_transients = array();
 
+	/** @var string[] Nonce actions check_ajax_referer() checked. */
+	public static $nonces_checked = array();
+
 	public static function reset() {
 		self::$options         = array();
 		self::$capabilities    = array();
 		self::$cron_events     = array();
 		self::$site_transients = array();
+		self::$nonces_checked  = array();
 	}
 }
 
@@ -175,5 +180,43 @@ if ( ! function_exists( 'add_query_arg' ) ) {
 		}
 
 		return $parts[0] . '?' . http_build_query( array_merge( $query, $args ), '', '&' );
+	}
+}
+
+/**
+ * Thrown by the wp_send_json_*() stubs in place of sending the response and exiting.
+ */
+class WP_Stubs_Json_Response extends Exception {
+
+	/** @var bool */
+	public $success;
+
+	/** @var mixed */
+	public $data;
+
+	public function __construct( $success, $data ) {
+		parent::__construct( 'wp_send_json' );
+		$this->success = $success;
+		$this->data    = $data;
+	}
+}
+
+if ( ! function_exists( 'check_ajax_referer' ) ) {
+	function check_ajax_referer( $action = -1, $query_arg = false, $stop = true ) {
+		WP_Stubs::$nonces_checked[] = $action;
+
+		return 1;
+	}
+}
+
+if ( ! function_exists( 'wp_send_json_success' ) ) {
+	function wp_send_json_success( $data = null, $status_code = null, $flags = 0 ) {
+		throw new WP_Stubs_Json_Response( true, $data );
+	}
+}
+
+if ( ! function_exists( 'wp_send_json_error' ) ) {
+	function wp_send_json_error( $data = null, $status_code = null, $flags = 0 ) {
+		throw new WP_Stubs_Json_Response( false, $data );
 	}
 }
