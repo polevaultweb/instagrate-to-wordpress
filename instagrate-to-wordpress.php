@@ -555,6 +555,52 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 			return $image_id === $starting_id || self::instagrate_id_exists( $image_id );
 		}
 
+		/**
+		 * The image to post for a piece of Instagram media.
+		 *
+		 * A video's media_url is the video file, so a video posts its cover (thumbnail_url).
+		 * Instagram leaves media_url out for media with copyrighted audio, such as a Reel
+		 * with licensed music, which then only has its cover. A carousel's media_url is its
+		 * first item's, so a carousel that starts with a video posts that video's cover.
+		 *
+		 * @param object      $item      Media from the Instagram API.
+		 * @param object|null $instagram To look up a carousel's first item.
+		 * @param string      $token
+		 *
+		 * @return string Empty if the media has no image to post.
+		 */
+		public static function get_image_url( $item, $instagram = null, $token = '' ) {
+			$type      = isset( $item->media_type ) ? $item->media_type : '';
+			$media_url = isset( $item->media_url ) ? (string) $item->media_url : '';
+			$cover     = isset( $item->thumbnail_url ) ? (string) $item->thumbnail_url : '';
+
+			if ( 'VIDEO' === $type ) {
+				return $cover;
+			}
+
+			if ( 'CAROUSEL_ALBUM' === $type && $instagram && self::is_video_file( $media_url ) && ! empty( $item->children->data[0]->id ) ) {
+				$first = $instagram->get_media( $token, $item->children->data[0]->id, true );
+				if ( $first && ! empty( $first->thumbnail_url ) ) {
+					return (string) $first->thumbnail_url;
+				}
+			}
+
+			return '' !== $media_url ? $media_url : $cover;
+		}
+
+		/**
+		 * Is the URL a video file rather than an image?
+		 *
+		 * @param string $url
+		 *
+		 * @return bool
+		 */
+		protected static function is_video_file( $url ) {
+			$path = (string) parse_url( $url, PHP_URL_PATH );
+
+			return (bool) preg_match( '/\.(mp4|mov|m4v)$/i', $path );
+		}
+
 		protected static function get_access_token() {
 			return ( new itw_Instagram() )->get_access_token();
 		}
@@ -587,12 +633,18 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 					}
 
 					foreach ( $ig_images as $image ):
+						$image_url = self::get_image_url( $image, $instagram, $access_token );
+						if ( '' === $image_url ) {
+							// Nothing to post: no image, and no cover
+							continue;
+						}
+
 						$images[] = array(
 							"id"           => $image->id,
 							"title"        => ( isset( $image->caption ) ? self::strip_title( $image->caption ) : "" ),
-							"image_small"  => $image->media_url,
-							"image_middle" => $image->media_url,
-							"image_large"  => $image->media_url,
+							"image_small"  => $image_url,
+							"image_middle" => $image_url,
+							"image_large"  => $image_url,
 							"created"      => $image->timestamp,
 						);
 
@@ -998,6 +1050,7 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 			$debug .= "--------------Post Date GMT: " . $post_date_gmt . ' -- ' . gmdate( DATE_RFC822 ) . "\n";
 
 			$orig_title = $post_title;
+			$attach_id  = 0;
 
 			$imagesize    = esc_attr( get_option( 'itw_imagesize' ) );
 			$imageclass   = esc_attr( get_option( 'itw_imageclass' ) );
@@ -1182,7 +1235,8 @@ if ( ! class_exists( "instagrate_to_wordpress" ) ) {
 			}
 
 			//apply featured image if needed
-			if ( $imagefeat != 'nofeat' && $imagesave != 'link' ) {
+			// Not when saving the image failed
+			if ( $imagefeat != 'nofeat' && $imagesave != 'link' && $attach_id ) {
 
 				add_post_meta( $new_post, '_thumbnail_id', $attach_id );
 
