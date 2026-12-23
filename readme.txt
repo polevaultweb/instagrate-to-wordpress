@@ -6,7 +6,7 @@ Tags: Instagram, Instagram feed, Instagram Photos, Instagram Posts, Instagram em
 Requires at least: 4.6
 Tested up to: 7.2
 Requires PHP: 5.5
-Stable Tag: 1.5.0
+Stable Tag: 1.5.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -124,10 +124,16 @@ If you have to upgrade manually simply repeat the installation steps and re-enab
 
 == Changelog ==
 
-= Unreleased =
+= 1.5.1 =
+Release Date: Dec 23rd, 2026
 
+* Tweak: Requires WordPress 4.6 or later
 * Tweak: The coupon forms send to the Intagrate mailing list at s.intagrate.io
 * Tweak: The readme lists what Intagrate adds today
+* Fix: Videos are posted with their cover image instead of the video file
+* Fix: Reels with licensed music, which Instagram sends without their video, are posted with their cover image instead of an empty post with PHP warnings
+* Fix: The connected notice shows again after logging in to Instagram
+* Fix: The settings page no longer tries to load Instagram's logout page in a hidden frame, which only caused a browser error
 
 = 1.5.0 =
 Release Date: Dec 11th, 2026
