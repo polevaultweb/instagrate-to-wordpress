@@ -3,10 +3,10 @@ Contributors: polevaultweb
 Plugin URI: https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite
 Author URI: https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite
 Tags: Instagram, Instagram feed, Instagram Photos, Instagram Posts, Instagram embed
-Requires at least: 4.2
+Requires at least: 4.6
 Tested up to: 7.2
 Requires PHP: 5.5
-Stable Tag: 1.5.0
+Stable Tag: 1.5.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -56,7 +56,7 @@ Nope, Intagrate is 100% compatible with the [new Facebook Instagram API](https:/
 
 Yes, you can. It defaults to the Instagram image title, but you can add custom text and embed the Instagram title using the `%%title%%` tag.
 
-The [Pro version](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) allows you to restrict the length of the caption.
+The [Pro version](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) lets you limit the length of the title, in characters or words.
 
 **Can I customize the content of the post?**
 
@@ -64,23 +64,22 @@ Yep, It defaults to the Instagram image, but you can add custom text and embed t
 
 You can also select the post category, format, and author.
 
-The [Pro version](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) gives your lots more template tags to use.
+The [Pro version](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) gives you lots more template tags to use.
 
 **What's this about Pro?**
 
 Glad you asked! [Intagrate](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite) is the pro version of the plugin, which offers so much more. Here's what you get over free:
 
-* Priority email support
-* Connect your Instagram account and access your complete Instagram media history. Post your Instagram images and videos and save them to the media library - own your images forever.
-* Post Instagram Videos
-* Instagram videos can be posted to your WordPress site and displayed with a fully responsive HTML5 video player.
-* Full support for Instagram's new multi images and videos in one post feature.
-* Connect as many Instagram accounts as you want, with the same or different posting configuration. The possibilities are endless.
-* Complete control over which images are posted with a dedicated moderation page.
-* Powerful hashtag filtering of your image and video stream allowing you to filter on multiple hashtags as well as excluding images with certain hashtags.
-* Custom Post Type support. Post images as posts, pages and custom post types
-* Multisite support
-* Tagging your Instagram images? Turn these hashtags into WordPress tags or another custom taxonomy.
+* Post Instagram videos and Reels as video posts, with a responsive video player.
+* Post carousels in full, with every photo and video, as a slider or one after another, using the `%%carousel%%` template tag.
+* Post your full Instagram history, not just your recent posts: load older posts into the plugin and publish them too.
+* Connect as many Instagram accounts as you want, each with its own posting settings.
+* Moderate your Instagram posts and choose which ones are published.
+* Filter by hashtag: only post media with certain hashtags, or leave out media with others.
+* Turn your Instagram hashtags into WordPress tags or another taxonomy.
+* Scheduled posting, from hourly to monthly.
+* Group several Instagram posts into one WordPress post, or add them all to the same post.
+* Priority email support.
 
 [I'm sold! Show me Intagrate](https://intagrate.io/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=intagrate-lite)
 
@@ -124,6 +123,17 @@ You can use the built in installer and upgrader, or you can install the plugin m
 If you have to upgrade manually simply repeat the installation steps and re-enable the plugin.
 
 == Changelog ==
+
+= 1.5.1 =
+Release Date: Dec 23rd, 2026
+
+* Tweak: Requires WordPress 4.6 or later
+* Tweak: The coupon forms send to the Intagrate mailing list at s.intagrate.io
+* Tweak: The readme lists what Intagrate adds today
+* Fix: Videos are posted with their cover image instead of the video file
+* Fix: Reels with licensed music, which Instagram sends without their video, are posted with their cover image instead of an empty post with PHP warnings
+* Fix: The connected notice shows again after logging in to Instagram
+* Fix: The settings page no longer tries to load Instagram's logout page in a hidden frame, which only caused a browser error
 
 = 1.5.0 =
 Release Date: Dec 11th, 2026
@@ -369,11 +379,11 @@ Provided by Meta Platforms, Inc. Your site uses it to read the connected Instagr
 
 [Instagram terms of use](https://help.instagram.com/581066165581870), [Instagram privacy policy](https://privacycenter.instagram.com/policy), [Meta platform terms](https://developers.facebook.com/terms/).
 
-**Intagrate mailing list (sendy.polevaultweb.com)**
+**Intagrate mailing list (s.intagrate.io)**
 
 Run by the plugin's author. The settings page sidebar, and a notice shown once after the plugin's first post, offer a 20% coupon for Intagrate.
 
-* Only when you submit one of these forms, your browser sends the email address and name you entered to sendy.polevaultweb.com, which emails you to confirm your address and then sends the coupon.
+* Only when you submit one of these forms, your browser sends the email address and name you entered to s.intagrate.io, which emails you to confirm your address and then sends the coupon.
 * The notice fills in your WordPress email address and first name for you to check, but sends nothing until you submit it. Nothing is sent from your site in the background.
 
 [Terms and conditions](https://intagrate.io/terms-conditions/), [privacy policy](https://intagrate.io/privacy-policy/).
@@ -383,10 +393,6 @@ Run by the plugin's author. The settings page sidebar, and a notice shown once a
 1. Screenshot of the Instagram images feed
 2. Screenshot of the WordPress blog post settings.
 3. Screenshot of more of the WordPress blog post settings.
-
-== Upgrade Notice ==
-
-Please note this plugin supersedes InstaPost Press, which has been discontinued because of a naming conflict. If you installed this plugin you will need to deactivate it before you can use this new plugin. Instagrate to WordPress has new features and will continue to be developed.
 
 == Disclaimer ==
 

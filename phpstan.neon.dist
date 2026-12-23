@@ -4,5 +4,10 @@ parameters:
     level: 0
     paths:
         - instagrate-to-wordpress.php
-        - php/
-        - lib/
+        - includes/
+        - templates/
+    excludePaths:
+        analyse:
+            # Auto-generated emoji map (iamcal/php-emoji): scanned for its
+            # functions, not analysed.
+            - includes/emoji.php
